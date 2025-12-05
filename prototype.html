@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMatch Prototype - Watch Our Innovation in Action</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'AlimamaShuHeiTi-Bold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/AlimamaShuHeiTi-Bold.otf');
+        }
+        @font-face {
+            font-family: 'Alibaba-PuHuiTi-Regular';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/Alibaba-PuHuiTi-Regular.otf');
+        }
+        @font-face {
+            font-family: 'Alibaba-PuHuiTi-Medium';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/Alibaba-PuHuiTi-Medium.otf');
+        }
+        @font-face {
+            font-family: 'Alibaba-PuHuiTi-Bold';
+            src: url('https://assets-persist.lovart.ai/agent-static-assets/Alibaba-PuHuiTi-Bold.otf');
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1920px;
+            font-family: 'Alibaba-PuHuiTi-Regular', sans-serif;
+            background-color: #F8FAFC;
+            color: #2D3748;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .main-wrapper {
+            width: 1920px;
+            min-height: 1080px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F0F9FF 100%);
+            padding-bottom: 120px;
+        }
+
+        /* Background Aesthetics */
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#87CEEB 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .glow-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .blob-blue {
+            width: 900px;
+            height: 900px;
+            background: rgba(135, 206, 235, 0.12);
+            top: -300px;
+            right: -200px;
+        }
+        .blob-green {
+            width: 800px;
+            height: 800px;
+            background: rgba(124, 179, 66, 0.1);
+            bottom: -200px;
+            left: -100px;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding-top: 120px;
+            padding-bottom: 70px;
+            z-index: 10;
+            position: relative;
+            max-width: 1400px;
+        }
+
+        h1 {
+            font-family: 'AlimamaShuHeiTi-Bold', sans-serif;
+            font-size: 72px;
+            margin: 0 0 24px 0;
+            color: #1A202C;
+            background: linear-gradient(135deg, #2D3748 0%, #7CB342 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-family: 'Alibaba-PuHuiTi-Medium', sans-serif;
+            font-size: 36px;
+            color: #718096;
+            margin: 0;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle-decoration {
+            display: inline-block;
+            width: 60px;
+            height: 4px;
+            background-color: #87CEEB;
+            border-radius: 2px;
+            margin-top: 24px;
+        }
+
+        /* Video Section */
+        .video-card {
+            width: 1400px;
+            background: #000;
+            border-radius: 32px;
+            box-shadow: 
+                0 50px 100px -20px rgba(50, 50, 93, 0.15), 
+                0 30px 60px -30px rgba(0, 0, 0, 0.2),
+                0 0 0 10px rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+            position: relative;
+            z-index: 20;
+            margin-bottom: 90px;
+        }
+
+        /* Description Section */
+        .content-area {
+            max-width: 1100px;
+            text-align: center;
+            margin-bottom: 80px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 40px;
+            border-radius: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .description {
+            font-size: 30px;
+            line-height: 1.6;
+            color: #4A5568;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .highlight {
+            color: #7CB342;
+            font-family: 'Alibaba-PuHuiTi-Medium', sans-serif;
+        }
+
+        /* CTA & Contact Section */
+        .action-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .cta-lead {
+            font-size: 28px;
+            color: #4A5568;
+            font-weight: 500;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7CB342 0%, #689F38 100%);
+            color: #FFFFFF;
+            font-family: 'Alibaba-PuHuiTi-Bold', sans-serif;
+            font-size: 26px;
+            padding: 24px 56px;
+            border-radius: 100px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 20px 40px -10px rgba(124, 179, 66, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-contact {
+            background-color: #FFFFFF;
+            color: #4A5568;
+            font-family: 'Alibaba-PuHuiTi-Medium', sans-serif;
+            font-size: 26px;
+            padding: 24px 56px;
+            border-radius: 100px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            border: 2px solid #E2E8F0;
+        }
+
+        .btn-primary i, .btn-contact i {
+            font-size: 32px;
+        }
+
+        .btn-contact i {
+            color: #87CEEB;
+        }
+
+        .partners-email {
+            font-family: 'Alibaba-PuHuiTi-Regular', sans-serif;
+            font-size: 20px;
+            color: #A0AEC0;
+            margin-top: -20px;
+        }
+
+        /* Tech accent elements */
+        .tech-accent {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #7CB342;
+            border-radius: 50%;
+        }
+        .ta-1 { top: 150px; left: 100px; opacity: 0.5; }
+        .ta-2 { top: 200px; right: 150px; opacity: 0.3; background-color: #87CEEB; }
+        .ta-3 { bottom: 100px; left: 300px; opacity: 0.4; background-color: #87CEEB; }
+        
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Background Elements -->
+        <div class="grid-pattern"></div>
+        <div class="glow-blob blob-blue"></div>
+        <div class="glow-blob blob-green"></div>
+        <div class="tech-accent ta-1"></div>
+        <div class="tech-accent ta-2"></div>
+        <div class="tech-accent ta-3"></div>
+
+        <!-- Header -->
+        <header>
+            <h1>EcoMatch Prototype - Watch Our Innovation in Action</h1>
+            <h2>Experience the Future of Sustainable Fashion</h2>
+            <div class="subtitle-decoration"></div>
+        </header>
+
+        <!-- Main Video Content -->
+        <div class="video-card">
+            <video 
+                src="video.mp4" 
+                controls 
+                style="max-width: 100%; height: auto; display: block; margin: auto;" 
+                type="video/mp4" 
+                muted 
+                loop 
+                autoplay>
+            </video>
+        </div>
+
+        <!-- Description -->
+        <div class="content-area">
+            <p class="description">
+                Watch how <span class="highlight">EcoMatch</span> transforms sustainable fashion discovery through an innovative dating-app interface. This prototype demonstrates the swiping experience, style profile builder, and brand matching algorithm that connects users with verified eco-friendly brands.
+            </p>
+        </div>
+
+        <!-- CTA & Contact -->
+        <div class="action-area">
+            <p class="cta-lead">Ready to see how it works? Try our prototype today or partner with us to bring this vision to life.</p>
+            
+            <div class="button-group">
+                <a href="#" class="btn-primary">
+                    <i class="ri-smartphone-line"></i>
+                    <span>Try Prototype</span>
+                </a>
+                <a href="mailto:partners@ecomatch.com" class="btn-contact">
+                    <i class="ri-mail-send-line"></i>
+                    <span>Contact Partners</span>
+                </a>
+            </div>
+            <div class="partners-email">
+                partners@ecomatch.com
+            </div>
+        </div>
+    </div>
+</body>
+</html>
